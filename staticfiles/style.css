@@ -1,0 +1,162 @@
+/* Variables de colores */ 
+:root {
+    --color-principal: #FDB813; /* Amarillo tipo escolar */
+    --color-secundario: #0056A4; /* Azul profundo (azul rey) */
+    --color-fondo: #000000; /* Fondo negro */
+    --color-blanco: #FFFFFF;
+    --color-negro: #000000;
+    --color-texto: #FFFFFF; /* Blanco para el texto */
+}
+
+/* Estilo para el fondo */
+body {
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    font-size: 18px;
+    text-align: center; /* Centra el texto */
+}
+
+/* Estilo de título */
+h1 {
+    font-size: 80px; /* Grande para que Rescol se vea imponente */
+    font-family: 'Georgia', serif; /* Cursiva para el título */
+    font-style: italic;
+    color: var(--color-principal); /* Color amarillo tipo escolar */
+    margin-top: 20%;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5); /* Sombra sutil para hacer el texto más legible */
+}
+
+/* Contenedor principal con fondo azul rey */
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: var(--color-secundario); /* Azul rey */
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+/* Botones amarillos */
+button {
+    background-color: var(--color-principal); /* Amarillo */
+    color: var(--color-negro);
+    padding: 12px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: 100%;
+    max-width: 200px;
+    margin: 10px auto;
+}
+
+button:hover {
+    background-color: #FFA500; /* Naranja cuando se pasa el mouse */
+}
+
+/* Estilo para los formularios */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+    width: 100%;
+    max-width: 600px;
+    margin: auto;
+}
+
+input, select, textarea {
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid var(--color-secundario);
+    border-radius: 5px;
+    width: 100%;
+    background-color: var(--color-fondo);
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--color-principal);
+    box-shadow: 0 0 5px var(--color-principal);
+}
+
+/* Enlaces */
+a {
+    color: var(--color-secundario);
+    font-weight: bold;
+    text-decoration: none;
+    margin-top: 20px;
+    display: inline-block;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--color-principal);
+    text-decoration: underline;
+}
+
+/* Footer */
+footer {
+    margin-top: 20px;
+    background-color: var(--color-secundario);
+    color: var(--color-blanco);
+    padding: 15px 0;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* Estilo para las imágenes */
+img {
+    width: 100%;           /* Asegura que la imagen ocupe el 100% del ancho */
+    height: 100%;          /* Ajusta la altura al 100% */
+    object-fit: contain;   /* Hace que la imagen se ajuste a su contenedor sin perder proporción */
+    border-radius: 10px;   /* Bordes redondeados */
+    margin-bottom: 20px;   /* Espacio debajo de la imagen */
+}
+
+/* Sección de inicio (pantalla de bienvenida) */
+#inicio {
+    width: 100%;
+    height: 100vh;         /* Asegura que la sección ocupe toda la altura de la ventana */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--color-fondo);  /* Fondo negro */
+}
+
+#inicio img {
+    width: 100%;
+    height: 100%;          /* Asegura que la imagen tenga la misma altura que el contenedor */
+    object-fit: contain;   /* Ajusta la imagen sin perder sus proporciones */
+    border-radius: 10px;   /* Bordes redondeados */
+}
+
+/* Contenido después de la bienvenida */
+#contenido {
+    display: none;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Responsividad */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    h1 {
+        font-size: 60px; /* Reducir tamaño de título en pantallas pequeñas */
+    }
+}

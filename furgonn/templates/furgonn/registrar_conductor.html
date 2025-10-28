@@ -1,0 +1,29 @@
+{% extends 'furgonn/base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Registro de Conductor</h2>
+
+    <!-- Mostrar errores de forma global -->
+    {% if form.errors %}
+    <div class="alert alert-danger">
+        <ul>
+            {% for field in form %}
+                {% for error in field.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <!-- Formulario de registro -->
+    <form method="POST" class="p-4 border rounded shadow-sm">
+        {% csrf_token %}
+        <div class="form-group mb-3">
+            {{ form.as_p }}
+        </div>
+        <button type="submit" class="btn btn-success btn-block">Registrar</button>
+    </form>
+</div>
+{% endblock %}

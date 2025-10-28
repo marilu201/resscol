@@ -1,0 +1,89 @@
+{% extends 'furgonn/base.html' %}
+{% load static %}
+
+{% block content %}
+    <div id="inicio" style="display: block; width: 100%; height: 100vh; position: relative;">
+        <img src="{% static 'Rescoll.jpg' %}" alt="Imagen de inicio" 
+             style="width: 100%; height: 100%; object-fit: cover;">
+        <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5);">
+            <h1 style="color: white; text-align: center; margin-top: 20%; font-size: 3rem; font-style: italic;">
+                Bienvenido a Rescol
+            </h1>
+        </div>
+    </div>
+    
+    <!-- Contenido principal que se muestra después de 30 segundos -->
+    <div id="contenido" style="display: none; padding: 20px; background-color: #f0f0f0; text-align: center;">
+
+        <!-- Contenedor principal con contenido tipo "Uber" -->
+        <div style="background: white; border-radius: 15px; padding: 40px; max-width: 600px; margin: auto;">
+            <div class="header">
+                <h1 style="color: #007bff; font-weight: bold;">Bienvenido a <span style="color: #ff5733;">Rescol</span></h1>
+            </div>
+
+            <!-- Opciones de sesión -->
+            <div style="display: flex; justify-content: space-between; margin: 20px 0;">
+                <span style="font-size: 1.2rem; color: #333;">¿Ya tienes cuenta?</span>
+                <span style="font-size: 1.2rem; color: #007bff;">Rescol</span>
+            </div>
+
+            <div class="btn-group-vertical mt-4">
+                <!-- Enlace de registro como apoderado -->
+                <a href="{% url 'registrar_apoderado' %}" 
+                   style="display: block; margin: 10px auto; padding: 15px; width: 80%; text-align: center; background-color: #007bff; color: white; border-radius: 10px; text-decoration: none; font-size: 1.2rem;">
+                    Registrarse como Apoderado
+                </a>
+                
+                <!-- Enlace de registro como conductor -->
+                <a href="{% url 'registrar_conductor' %}" 
+                   style="display: block; margin: 10px auto; padding: 15px; width: 80%; text-align: center; background-color: #28a745; color: white; border-radius: 10px; text-decoration: none; font-size: 1.2rem;">
+                    Registrarse como Conductor
+                </a>
+
+                <a href="{% url 'maps' %}" 
+                   style="display: block; margin: 10px auto; padding: 15px; width: 80%; text-align: center; background-color: #ffc107; color: black; border-radius: 10px; text-decoration: none; font-size: 1.2rem;">
+                    Conoce nuestros colegios
+                </a>
+
+                <!-- Enlace para iniciar sesión, lleva a la página de selección de tipo de usuario -->
+                <a href="{% url 'elegir_tipo_usuario' %}" 
+                   style="display: block; margin: 10px auto; padding: 15px; width: 80%; text-align: center; background-color: #dc3545; color: white; border-radius: 10px; text-decoration: none; font-size: 1.2rem;">
+                    Iniciar sesión
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Botón de soporte -->
+    <div style="position: fixed; bottom: 20px; right: 20px; z-index: 999;">
+        <!-- Botón de WhatsApp -->
+        <a href="https://wa.me/521123456789" 
+           style="display: block; margin-bottom: 10px; padding: 10px 20px; background-color: #25D366; color: white; border-radius: 50px; font-size: 1.2rem; text-align: center; text-decoration: none;">
+            WhatsApp
+        </a>
+    
+        <!-- Botón de Teléfono -->
+        <a href="tel:+521123456789" 
+           style="display: block; margin-bottom: 10px; padding: 10px 20px; background-color: #28a745; color: white; border-radius: 50px; font-size: 1.2rem; text-align: center; text-decoration: none;">
+            Llamar
+        </a>
+    
+        <!-- Botón de Email -->
+        <a href="mailto:soporte@tuempresa.com" 
+           style="display: block; padding: 10px 20px; background-color: #007bff; color: white; border-radius: 50px; font-size: 1.2rem; text-align: center; text-decoration: none;">
+            Correo
+        </a>
+    </div>
+    
+        </a>
+    </div>
+
+    <script>
+        // Mostrar el contenido después de 30 segundos (30000 milisegundos)
+        setTimeout(function() {
+            document.getElementById('inicio').style.display = 'none';  // Ocultar la imagen
+            document.getElementById('contenido').style.display = 'block';  // Mostrar el contenido
+        }, 10000);  
+    </script>
+{% endblock %}

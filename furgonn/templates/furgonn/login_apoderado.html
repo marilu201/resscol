@@ -1,0 +1,39 @@
+{% extends 'furgonn/base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Iniciar sesión como Apoderado</h2>
+    {% if error %}
+    <div class="alert alert-danger">
+        {{ error }}
+    </div>
+    {% endif %}
+
+    <!-- Mostrar errores de forma global -->
+    {% if form.errors %}
+    <div class="alert alert-danger">
+        <ul>
+            {% for field in form %}
+            {% for error in field.errors %}
+            <li>{{ error }}</li>
+            {% endfor %}
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <!-- Formulario de login -->
+    <form method="POST" class="p-4 border rounded shadow-sm">
+        {% csrf_token %}
+        <div class="form-group mb-3">
+            {{ form.as_p }}
+        </div>
+        <button type="submit" class="btn btn-success btn-block">Iniciar sesión</button>
+    </form>
+    <br>
+    <!-- Enlace para registrarse en caso de no tener cuenta -->
+    <div class="text-center">
+        <a href="{% url 'registrar_apoderado' %}" class="text-primary">¿No tienes cuenta? Regístrate aquí</a>
+    </div>
+</div>
+{% endblock %}

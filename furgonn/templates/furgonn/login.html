@@ -1,0 +1,10 @@
+<form method="POST">
+    {% csrf_token %}
+    <!-- Campo para el nombre de usuario -->
+    <input type="text" name="username" placeholder="Usuario">
+    
+    <!-- Campo para la contraseña -->
+    <input type="password" name="password" placeholder="Contraseña">
+    
+    <button type="submit">Iniciar sesión</button>
+</form>

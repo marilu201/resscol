@@ -1,0 +1,27 @@
+{% extends 'furgonn/base.html' %}
+ 
+{% block content %}
+ <div class="row">
+     <div class="col md-4">
+        <h3> Rescol </h3>
+        <p class="lead">Estos son nuestros colegios que trabajan con la aplicacion rescol brindando seguridad a nuestros niños</p>
+        
+        <ol class="list-group">
+        {% for location in  locations %}
+         <li class="list-group-item d-flex justify-content-between align-items-start">
+           <div class="ms-2 me-auto">
+             <div class="fw-bold">{{location.name}}</div>
+             {{location.address}}
+           </div>
+        </li>
+        
+        {% endfor %}
+       </ol>
+
+
+     </div>
+     <div class="col-md-8">
+        {{maps|safe}}
+     </div>
+ </div>
+{% endblock %}
